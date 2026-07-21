@@ -54,9 +54,11 @@ class MultiplatformLibConventions : Plugin<Project> {
     private val cargo: String = when {
         os.isWindows -> getenv("USERPROFILE")
         else -> getenv("HOME")
-    }?.let(::File)
-        ?.resolve(".cargo/bin/cargo$exeExt")?.absolutePath
+    }?.let(::File).let {
+        it?.resolve("/usr/bin/cargo")?.absolutePath ?:
+        it?.resolve(".cargo/bin/cargo$exeExt")?.absolutePath
         ?: throw GradleException("Rust cargo binary is required to build project but it wasn't found.")
+    }
 
     private val cross: String = when {
         os.isWindows -> getenv("USERPROFILE")
