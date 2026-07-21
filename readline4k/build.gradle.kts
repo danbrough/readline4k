@@ -5,17 +5,20 @@ plugins {
 }
 
 kotlin {
+
+    jvm()
+
     @Suppress("unused")
     sourceSets {
         configureEach {
             languageSettings.progressiveMode = true
         }
-        val nativeMain by getting {
+        commonMain{
             dependencies {
                 implementation(libs.kotlinx.io.core)
             }
         }
-        val nativeTest by getting {
+        nativeTest {
             dependencies {
                 implementation(libs.kotlin.test)
                 implementation(libs.assertk)

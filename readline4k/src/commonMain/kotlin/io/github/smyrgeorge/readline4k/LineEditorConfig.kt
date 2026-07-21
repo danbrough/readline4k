@@ -1,9 +1,4 @@
-@file:OptIn(ExperimentalNativeApi::class)
-@file:Suppress("unused")
-
 package io.github.smyrgeorge.readline4k
-
-import kotlin.experimental.ExperimentalNativeApi
 
 /**
  * Configuration for the interactive line editor.
@@ -88,7 +83,7 @@ data class LineEditorConfig(
              * - Other OSes: [AUDIBLE], which typically maps to a terminal bell (\u0007).
              */
             fun default(): BellStyle {
-                return if (Platform.osFamily == OsFamily.WINDOWS) {
+                return if (readlinePlatform.isWindows) {
                     NONE
                 } else {
                     AUDIBLE
